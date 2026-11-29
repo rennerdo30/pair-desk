@@ -717,10 +717,9 @@ def handover_problem(issue: dict, project: dict | None = None) -> str | None:
         return (f"{key or 'The issue'} still has open plan steps ({', '.join(map(str, open_steps))}). Finish them "
                 "(state done with the commit) or drop them (state dropped with a note) before moving it to to_check.")
     if not location_commands(location, seeded=False) and not str(location.get("action") or "").strip():
-        return (f"{key or 'The issue'} has no location command. Give it the exact game command that takes the owner "
-                "to what to look at (the /where line), or one that sets the check up, before moving it to to_check. "
-                "One place per command: list further places as further commands. A check that is an action, not a "
-                "place (Continue from the title, quit the game), gives location.action instead (--action).")
+        return (f"{key or 'The issue'} has no location command or review action. Before moving it to to_check, "
+                "give the owner an instruction in location.action (--action), such as 'Open the dashboard and "
+                "select Runs', or provide the game commands that take the owner to each place to check.")
     if project is not None and project.get("builds_enabled") and not project.get("build"):
         return (f"{key or 'The issue'} cannot go to to_check: {project.get('slug', 'the project')} has no current "
                 "build. Publish the build that contains the fix first (set_build, or `pair-desk build set --path ...`); "

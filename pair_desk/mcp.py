@@ -57,7 +57,7 @@ _COMMANDS = {
                    "game console or sends it with its own button.",
     "items": {"type": "object", "properties": {
         "command": {"type": "string", "description": "One console line for one place, e.g. /goto biome glacier; /time 12:00"},
-        "label": {"type": "string", "description": "A few words naming the place, e.g. 'the capital', 'back at the camp'"},
+        "label": {"type": "string", "description": "A few words naming the place (at most 80 characters)."},
     }, "required": ["command"]},
 }
 _LOCATION = {
@@ -72,9 +72,8 @@ _LOCATION = {
         "x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"},
         "yaw": {"type": "number"}, "pitch": {"type": "number"}, "place": {"type": "string"},
         "time": {"type": "string"}, "weather": {"type": "string"},
-        "action": {"type": "string", "description": "For a check that is an action, not a place: what the owner does "
-                   "('Continue from the title', 'Quit the game'). Stands in for `commands`; checks about a place "
-                   "still give the command that takes the owner there."},
+        "action": {"type": "string", "description": "What the owner does to review a game or tool check, such as "
+                   "'Open the dashboard and select Runs'. An action is sufficient for to_check without commands."},
         "extra": {"type": "object"},
     },
 }
