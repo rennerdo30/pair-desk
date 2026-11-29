@@ -2413,8 +2413,14 @@ function onKey(e) {
   }
   if ($$("dialog").some((d) => d.open)) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  // Let the native build disclosure handle keyboard activation, without list shortcuts.
-  if (e.target.closest?.(".tl-build-run > summary")) return;
+  const buildSummary = e.target.closest?.(".tl-build-run > summary");
+  if (buildSummary) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!e.repeat) buildSummary.click();
+    }
+    return;
+  }
   if (isTyping(e.target)) {
     if (e.key === "Escape") e.target.blur();
     return;

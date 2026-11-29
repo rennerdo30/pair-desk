@@ -455,6 +455,7 @@ body.resizing, body.resizing * { cursor: col-resize !important; user-select: non
 .tl-build-run > summary::before { content: "▸"; width: 12px; margin-right: 9px; flex: none; }
 .tl-build-run[open] > summary::before { content: "▾"; }
 .tl-build-entries { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.tl-build-run:not([open]) > .tl-build-entries { display: none; }
 
 /* composer */
 .composer {
