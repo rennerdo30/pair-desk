@@ -4,6 +4,15 @@ All notable changes to Pair Desk. The format follows [Keep a Changelog](https://
 and the project uses [Semantic Versioning](https://semver.org/). The version lives in
 `pair_desk/__init__.py`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
 
+## [1.13.2] - 2026-11-29
+
+### Fixed
+
+- Explain how to move tool checks to owner review with an action and document the command
+  label limit (PD-6, PD-7).
+- Hide collapsed build history and support opening or closing it with Enter and Space
+  while preserving expansion across live updates (PD-11).
+
 ## [1.13.1] - 2026-11-22
 
 ### Changed
